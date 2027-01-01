@@ -247,10 +247,11 @@ footer{border-top:1px solid #1d1d1f;color:#6e6e73;font-size:12px;padding:22px 0}
 
   const projects = [
     {k:"ClickPOS internship", t:"POS hardware integration.", d:"A browser-based point-of-sale app that drives real receipt printers and cash drawers.", b:["API-driven print and cash drawer payloads","Found why one printer model ignored a command","Verified every fix on real hardware"], tags:["C#","ASP.NET","JavaScript","WebUSB","SQL Server"], dark:false},
-    {k:"Personal project · IT support", t:"IT helpdesk assistant.", d:"Answers IT support questions from a small set of help articles, using an AI model that runs on my own computer.", b:["Finds the right article, then summarises it with Llama 3.2","Shows security advice word for word after testing exposed unsafe AI answers","20 automated tests, plus checks on real AI answers"], tags:["Python","RAG","Ollama","ChromaDB","pytest"], dark:true, link:"https://github.com/kathirmahesh28/it-helpdesk-assistant"},
-    {k:"Personal project · AI agent", t:"Job ad screening agent.", d:"Reads a job ad, checks visa, clearance and experience rules first, then matches it to my real skills.", b:["Claude tool-use loop over plain Python tools","Unit-tested rules and an offline mode","Guardrails stop it claiming skills I don't have"], tags:["Python","Claude API","Tool use","Testing"], dark:false, link:"https://github.com/kathirmahesh28/job-ad-screener"},
-    {k:"Undergraduate capstone", t:"Licence plate recognition.", d:"Real-time recognition of licence plates from images and live video.", b:["Wrote the frame-processing code","Trained and evaluated the model","Improved accuracy on dark, blurry footage"], tags:["Python","OpenCV","Machine learning"], dark:true},
-    {k:"RMIT Software Testing", t:"Web application testing.", d:"Manual and automated testing of web applications.", b:["Manual test cases from requirements","Automated UI tests with Selenium","Defects logged, results recorded"], tags:["Selenium","Manual testing","Automation"], dark:false}
+    {k:"Personal project · Test automation", t:"Web shop UI tests.", d:"Automated browser tests for a practice shopping site, covering login, sorting, cart and checkout.", b:["10 Selenium tests that run on every push with GitHub Actions","Broke a test on purpose to prove the pipeline catches it","Found 3 bugs by hand and wrote them up with steps and screenshots"], tags:["Python","Selenium","pytest","GitHub Actions"], dark:true, link:"https://github.com/kathirmahesh28/saucedemo-ui-tests"},
+    {k:"Personal project · IT support", t:"IT helpdesk assistant.", d:"Answers IT support questions from a small set of help articles, using an AI model that runs on my own computer.", b:["Finds the right article, then summarises it with Llama 3.2","Shows security advice word for word after testing exposed unsafe AI answers","20 automated tests, plus checks on real AI answers"], tags:["Python","RAG","Ollama","ChromaDB","pytest"], dark:false, link:"https://github.com/kathirmahesh28/it-helpdesk-assistant"},
+    {k:"Personal project · AI agent", t:"Job ad screening agent.", d:"Reads a job ad, checks visa, clearance and experience rules first, then matches it to my real skills.", b:["Claude tool-use loop over plain Python tools","Unit-tested rules and an offline mode","Guardrails stop it claiming skills I don't have"], tags:["Python","Claude API","Tool use","Testing"], dark:true, link:"https://github.com/kathirmahesh28/job-ad-screener"},
+    {k:"Undergraduate capstone", t:"Licence plate recognition.", d:"Real-time recognition of licence plates from images and live video.", b:["Wrote the frame-processing code","Trained and evaluated the model","Improved accuracy on dark, blurry footage"], tags:["Python","OpenCV","Machine learning"], dark:false},
+    {k:"RMIT Software Testing", t:"Web application testing.", d:"Manual and automated testing of web applications.", b:["Manual test cases from requirements","Automated UI tests with Selenium","Defects logged, results recorded"], tags:["Selenium","Manual testing","Automation"], dark:true}
   ];
   const rail = document.getElementById('rail');
   rail.innerHTML = projects.map(p => `<article class="card${p.dark?' dark':''}"><span class="k">${esc(p.k)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tags">${p.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${p.link?`<a class="gh" href="${esc(p.link)}">View code on GitHub →</a>`:''}</article>`).join('');
@@ -264,10 +265,10 @@ footer{border-top:1px solid #1d1d1f;color:#6e6e73;font-size:12px;padding:22px 0}
     ["Web & APIs",".NET, ASP.NET, Node.js, REST APIs, JSON, Postman",0],
     ["Data & cloud","SQL Server, MySQL, AWS, Azure, IAM",0],
     ["Testing","Selenium, manual and automated testing, defect reporting",0],
-    ["Tools","Git, GitHub, Jira, Agile, Docker, Linux, Bash",0],
+    ["Tools","Git, GitHub, GitHub Actions, Jira, Agile, Docker, Linux, Bash",0],
     ["AI-assisted","Claude Code daily. Every change reviewed and tested.",0],
     ["IT support","Windows 11, macOS, Microsoft 365, device troubleshooting",0],
-    ["Next to learn","React, TypeScript, Spring Boot, GitHub Actions",1]
+    ["Next to learn","React, TypeScript, Spring Boot",1]
   ];
   document.getElementById('tiles').innerHTML = skills.map(([h,p,n]) => `<div class="tile rv${n?' next':''}"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
 
